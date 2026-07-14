@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f7f7fb;
+  --color-surface: #fff;
+  --color-surface-alt: #f0eff8;
+  --color-text: #1e1b2e;
+  --color-muted: #625d72;
+  --color-border: #dedbe9;
+  --color-primary: #6241e8;
+  --color-primary-hover: #4d2fd0;
+  --color-primary-soft: #ebe7ff;
+  --color-success: #137a4b;
+  --color-danger: #b42318;
+  --shadow-sm: 0 1px 2px rgb(23 18 46 / 8%);
+  --shadow-md: 0 12px 32px rgb(23 18 46 / 12%);
+  --radius-sm: 0.55rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --content-width: 76rem;
+  --emoji-font: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15131d;
+    --color-surface: #201d2b;
+    --color-surface-alt: #292538;
+    --color-text: #f5f3fb;
+    --color-muted: #bbb5c9;
+    --color-border: #3c374d;
+    --color-primary: #a891ff;
+    --color-primary-hover: #b9a6ff;
+    --color-primary-soft: #302858;
+    --color-success: #66d5a2;
+    --color-danger: #ff8d85;
+  }
+}

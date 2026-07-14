@@ -1,0 +1,7 @@
+{
+  "unicodeEmojiVersion": "17.0",
+  "cldrVersion": "47.0",
+  "locale": "en",
+  "sources": [],
+  "note": "The seed catalogue is curated from Unicode/CLDR terminology. Add verified source digests when running the controlled importer."
+}

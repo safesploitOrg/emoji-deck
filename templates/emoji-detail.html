@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="site-base-path" content="{{BASE_PATH}}" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta property="og:title" content="{{EMOJI}} {{NAME}} emoji — Emoji Copy" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <link rel="canonical" href="{{CANONICAL_URL}}" />
+    <link rel="icon" href="{{BASE_PATH}}favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{ASSET_PREFIX}}css/main.css" />
+    <title>{{EMOJI}} {{NAME}} emoji — Emoji Copy</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to emoji details</a>
+    <header class="detail-header">
+      <a class="site-brand" href="{{BASE_PATH}}"><span aria-hidden="true">✨</span> Emoji Copy</a>
+    </header>
+    <main id="main-content" class="detail-main">
+      <a class="back-link" href="{{BASE_PATH}}">← Browse all emojis</a>
+      <article class="detail-card">
+        <p class="detail-glyph" aria-hidden="true">{{EMOJI}}</p>
+        <h1>{{NAME}} emoji {{EMOJI}}</h1>
+        <p class="selectable-emoji">{{EMOJI}}</p>
+        <button
+          class="button button--primary button--copy-detail"
+          type="button"
+          data-copy-value="{{EMOJI}}"
+          data-copy-name="{{NAME}}"
+        >
+          <img src="{{ASSET_PREFIX}}icons/copy.svg" alt="" aria-hidden="true" />
+          <span>Copy {{EMOJI}}</span>
+        </button>
+        <dl class="metadata">
+          <div>
+            <dt>Code points</dt>
+            <dd><code>{{CODEPOINTS}}</code></dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd>{{CATEGORY}}</dd>
+          </div>
+          <div>
+            <dt>Subgroup</dt>
+            <dd>{{SUBGROUP}}</dd>
+          </div>
+        </dl>
+        <section aria-labelledby="keywords-heading">
+          <h2 id="keywords-heading">Keywords and aliases</h2>
+          <ul class="tag-list">
+            {{KEYWORDS}}
+          </ul>
+        </section>
+        {{RELATED_VARIANTS}}
+      </article>
+    </main>
+    <div id="copy-status" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="{{ASSET_PREFIX}}js/detail.js"></script>
+  </body>
+</html>

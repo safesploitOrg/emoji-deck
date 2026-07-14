@@ -1,0 +1,38 @@
+{
+  "name": "emoji-copy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "clean": "node scripts/build.mjs --clean-only",
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:import": "node scripts/import-unicode.mjs",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"public/assets/css/**/*.css\"",
+    "lint:html": "html-validate \"public/**/*.html\" \"templates/**/*.html\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "verify:build": "node scripts/verify-build.mjs",
+    "check": "npm run format:check && npm run lint && npm run data:validate && npm run test && npm run build && npm run verify:build"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.31.0",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.31.0",
+    "globals": "16.3.0",
+    "html-validate": "10.2.1",
+    "jsdom": "26.1.0",
+    "prettier": "3.6.2",
+    "stylelint": "16.23.0",
+    "stylelint-config-standard": "38.0.0",
+    "vitest": "3.2.7"
+  }
+}

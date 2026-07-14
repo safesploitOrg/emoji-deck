@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="site-base-path" content="{{BASE_PATH}}" />
+    <meta
+      name="description"
+      content="Find, search, and copy Unicode emojis. Fast, private, and accessible."
+    />
+    <meta property="og:title" content="Emoji Copy" />
+    <meta
+      property="og:description"
+      content="Find, search, and copy Unicode emojis without tracking."
+    />
+    <link rel="canonical" href="{{SITE_URL}}" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <title>Emoji Copy — Find and copy Unicode emojis</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to emoji catalogue</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="./" aria-label="Emoji Copy home">
+          <span aria-hidden="true">✨</span>
+          Emoji Copy
+        </a>
+        <p class="site-tagline">Find it. Copy it. Done.</p>
+        <form class="search" id="search-form" role="search">
+          <label for="emoji-search">Search emojis</label>
+          <div class="search__control">
+            <img src="./assets/icons/search.svg" alt="" aria-hidden="true" />
+            <input
+              id="emoji-search"
+              name="q"
+              type="search"
+              placeholder="Try “wave”, “heart”, or an emoji"
+              autocomplete="off"
+              enterkeyhint="search"
+              maxlength="100"
+            />
+            <button class="search__submit" type="submit">Search</button>
+          </div>
+          <p class="search__hint">Press <kbd>/</kbd> to search and <kbd>Esc</kbd> to clear.</p>
+        </form>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav id="category-nav" class="categories" aria-label="Emoji categories"></nav>
+      <div class="results-heading">
+        <h1>Emoji catalogue</h1>
+        <p id="result-summary" aria-live="polite">Loading emojis…</p>
+      </div>
+      <section
+        id="emoji-grid"
+        class="emoji-grid"
+        aria-label="Emoji results"
+        aria-busy="true"
+      ></section>
+      <div id="empty-state" class="state-panel" hidden>
+        <span class="state-panel__glyph" aria-hidden="true">🔎</span>
+        <h2>No emojis found</h2>
+        <p id="empty-message">Try a shorter name or another keyword.</p>
+      </div>
+      <div id="error-state" class="state-panel" hidden>
+        <span class="state-panel__glyph" aria-hidden="true">⚠️</span>
+        <h2>We could not load the catalogue</h2>
+        <p>Please check your connection and try again.</p>
+        <button id="retry-button" class="button button--primary" type="button">Retry</button>
+      </div>
+      <div class="show-more-wrap">
+        <button id="show-more" class="button" type="button" hidden>Show more</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Native Unicode emoji. No accounts, cookies, analytics, or third-party requests.</p>
+      <p id="data-version"></p>
+    </footer>
+    <div id="copy-status" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>

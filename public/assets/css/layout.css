@@ -1,0 +1,126 @@
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background:
+    radial-gradient(circle at 85% 10%, rgb(136 103 255 / 18%), transparent 25rem),
+    var(--color-surface);
+}
+
+.site-header__inner,
+.site-main,
+.site-footer,
+.detail-header,
+.detail-main {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.site-header__inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-6);
+  align-items: center;
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.site-tagline {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.search {
+  grid-column: 1 / -1;
+  width: min(100%, 46rem);
+}
+
+.site-main {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.results-heading {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block: var(--space-6) var(--space-4);
+}
+
+.results-heading h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.results-heading p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-4);
+}
+
+.show-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.site-footer {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin-block: var(--space-1);
+}
+
+.detail-header {
+  padding-block: var(--space-5);
+}
+
+.detail-main {
+  max-width: 52rem;
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.detail-card {
+  margin-top: var(--space-5);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.detail-card section,
+.metadata {
+  text-align: left;
+}
+
+.error-page {
+  display: grid;
+  min-height: 100vh;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-4);
+  place-content: center;
+  text-align: center;
+}
+
+@media (width <= 38rem) {
+  .site-header__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .site-tagline {
+    display: none;
+  }
+
+  .results-heading {
+    display: block;
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Emoji Copy catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "unicodeVersion", "locale", "categories", "emojis"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "unicodeVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "locale": { "const": "en" },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "order"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "order": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "emojis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "emoji",
+          "name",
+          "slug",
+          "category",
+          "subgroup",
+          "keywords",
+          "aliases",
+          "codepoints",
+          "unicodeVersion",
+          "sortOrder",
+          "variantOf"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9a-f]+(?:-[0-9a-f]+)*$" },
+          "emoji": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "category": { "type": "string" },
+          "subgroup": { "type": "string" },
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "codepoints": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^U\\+[0-9A-F]{4,6}$" }
+          },
+          "unicodeVersion": { "type": "string" },
+          "sortOrder": { "type": "integer", "minimum": 0 },
+          "variantOf": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

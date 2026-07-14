@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'"
+    />
+    <link rel="icon" href="{{BASE_PATH}}favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{ASSET_PREFIX}}css/main.css" />
+    <title>Page not found — Emoji Copy</title>
+  </head>
+  <body>
+    <main class="error-page">
+      <p class="detail-glyph" aria-hidden="true">🫥</p>
+      <h1>That emoji page was not found</h1>
+      <p>The link may be old, or the emoji may have a different name.</p>
+      <a class="button button--primary" href="{{BASE_PATH}}">Search all emojis</a>
+    </main>
+  </body>
+</html>

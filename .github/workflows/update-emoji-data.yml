@@ -1,0 +1,95 @@
+name: Update emoji data
+
+on:
+  workflow_dispatch:
+    inputs:
+      emoji_test_url:
+        description: Pinned Unicode emoji-test.txt release URL
+        required: true
+        type: string
+      emoji_test_sha256:
+        description: Expected SHA-256 for emoji-test.txt
+        required: true
+        type: string
+      cldr_annotations_url:
+        description: Pinned English CLDR annotations JSON URL
+        required: true
+        type: string
+      cldr_annotations_sha256:
+        description: Expected SHA-256 for CLDR annotations JSON
+        required: true
+        type: string
+      unicode_version:
+        description: Unicode Emoji release, for example 17.0
+        required: true
+        type: string
+      cldr_version:
+        description: CLDR release, for example 47.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      CLDR_SHA256: ${{ inputs.cldr_annotations_sha256 }}
+      CLDR_URL: ${{ inputs.cldr_annotations_url }}
+      EMOJI_SHA256: ${{ inputs.emoji_test_sha256 }}
+      EMOJI_URL: ${{ inputs.emoji_test_url }}
+      UNICODE_VERSION: ${{ inputs.unicode_version }}
+      CLDR_VERSION: ${{ inputs.cldr_version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Node.js
+        uses: actions/setup-node@0a44ba7841725637a19e28fa30b79a866c81b0a6 # v4.0.4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate update inputs
+        run: |
+          [[ "$EMOJI_URL" == https://* ]]
+          [[ "$CLDR_URL" == https://* ]]
+          [[ "$EMOJI_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]
+          [[ "$CLDR_SHA256" =~ ^[0-9a-fA-F]{64}$ ]]
+          [[ "$UNICODE_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]
+          [[ "$CLDR_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]
+      - name: Download pinned release inputs
+        run: |
+          curl --fail --location --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/emoji-test.txt" -- "$EMOJI_URL"
+          curl --fail --location --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/annotations.json" -- "$CLDR_URL"
+      - name: Verify release input digests
+        run: |
+          echo "$EMOJI_SHA256  $RUNNER_TEMP/emoji-test.txt" | sha256sum --check --strict
+          echo "$CLDR_SHA256  $RUNNER_TEMP/annotations.json" | sha256sum --check --strict
+      - name: Import and validate catalogue
+        run: |
+          npm run data:import -- \
+            --emoji-test="$RUNNER_TEMP/emoji-test.txt" \
+            --cldr-annotations="$RUNNER_TEMP/annotations.json" \
+            --emoji-test-source="$EMOJI_URL" \
+            --cldr-annotations-source="$CLDR_URL" \
+            --unicode-version="$UNICODE_VERSION" \
+            --cldr-version="$CLDR_VERSION"
+          npm run check
+      - name: Open review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="automation/emoji-${UNICODE_VERSION}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "$branch"
+          git add data/emojis.json data/sources.lock.json
+          git commit -m "data: update emoji catalogue to Unicode ${UNICODE_VERSION}"
+          git push --set-upstream origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Update emoji catalogue to Unicode ${UNICODE_VERSION}" \
+            --body "Controlled import of Unicode Emoji ${UNICODE_VERSION} with CLDR ${CLDR_VERSION}. Source digests are recorded in data/sources.lock.json. This pull request requires normal review and CI."
